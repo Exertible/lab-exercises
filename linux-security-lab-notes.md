@@ -47,7 +47,7 @@ Host computer<br>
   +-- Ubuntu Server VM  (core target)<br>
   |<br>
   +-- Kali Linux VM     (later validation workstation, not used yet)<br>
-  |
+  |<br>
   +-- Windows 11 VM     (later validation workstation, not used yet)<br>
 All testing must stay inside this lab boundary. (Use Cisco Packet Tracer for detailed diagram)
 
