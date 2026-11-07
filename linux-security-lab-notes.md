@@ -18,6 +18,7 @@ Kali Linux, when introduced later, will only be used against my own lab VMs.
 | --- | --- | --- |
 | My host computer (Windows 11, `Jeremy`, `192.168.1.245`)  | Runs the lab | I own or control it |
 | Ubuntu Server VM | Defensive target | Created only for this lab |
+| Windows 11 VM | Defensive target | Created only for this lab |
 | Private lab network | VM connectivity | Used only by lab VMs |
 
 ## Out of Scope
@@ -46,6 +47,8 @@ Host computer<br>
   +-- Ubuntu Server VM  (core target)<br>
   |<br>
   +-- Kali Linux VM     (later validation workstation, not used yet)<br>
+  |
+  +-- Windows 11 VM     (later validation workstation, not used yet)<br>
 All testing must stay inside this lab boundary. (Use Cisco Packet Tracer for detailed diagram)
 
 ## Checkpoint 001
