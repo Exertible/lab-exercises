@@ -30,6 +30,7 @@ Kali Linux, when introduced later, will only be used against my own lab VMs.
 | School or employer networks | Not part of my personal lab |
 | Real credentials or production data | Unsafe to store in a training lab |
 | Real malware samples | Not appropriate for this beginner lab path |
+| Home network | Discovery is not ownership or authorization. Keep to systems only YOU can control |
 
 ## Evidence I Will Capture
 
