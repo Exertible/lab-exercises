@@ -1,8 +1,8 @@
 # Linux Security Lab Notes
 
 Owner: Jeremy<br>
-Date started: 11/6/26
-Host computer: Windows 11 HP Laptop
+Date started: 11/6/26<br>
+Host computer: Windows 11 HP Laptop<br>
 Virtualization tool: Oracle Virtual Box
 
 ## Lab Boundary
@@ -41,11 +41,11 @@ For each lab, I will capture one or more of:
 - the checklist result;
 - a short explanation of what the result proves.
 
-Host computer
-  |
-  +-- Ubuntu Server VM  (core target)
-  |
-  +-- Kali Linux VM     (later validation workstation, not used yet)
+Host computer<br>
+  |<br>
+  +-- Ubuntu Server VM  (core target)<br>
+  |<br>
+  +-- Kali Linux VM     (later validation workstation, not used yet)<br>
 All testing must stay inside this lab boundary. (Use Cisco Packet Tracer for detailed diagram)
 
 ## Checkpoint 001
