@@ -1,6 +1,6 @@
 # Linux Security Lab Notes
 
-Owner: Jeremy
+Owner: Jeremy<br>
 Date started: 11/6/26
 Host computer: Windows 11 HP Laptop
 Virtualization tool: Oracle Virtual Box
