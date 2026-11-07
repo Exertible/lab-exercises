@@ -7,9 +7,9 @@ Virtualization tool: Oracle Virtual Box
 
 ## Lab Boundary
 
-I will only perform lab tasks on systems I own or systems explicitly assigned to me for this lab.
-I will not scan, test, probe, or attack public systems, school networks, employer networks, or third-party websites.
-My first target system will be an Ubuntu Server virtual machine.
+I will only perform lab tasks on systems I own or systems explicitly assigned to me for this lab.<br>
+I will not scan, test, probe, or attack public systems, school networks, employer networks, or third-party websites.<br>
+My first target system will be an Ubuntu Server virtual machine.<br>
 Kali Linux, when introduced later, will only be used against my own lab VMs.
 
 ## In Scope
