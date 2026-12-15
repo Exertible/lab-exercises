@@ -1,7 +1,7 @@
 # PCAP Incident Investigation Report
 
 **Case / Lab:** `[e.g., Malware-Traffic-Analysis: 2026-11-10]`  
-**Analyst:** Jeremy Mohan Kalawan | **Date:** `[YYYY-MM-DD]` | **Severity:** `[Low / Medium / High]`  
+**Analyst:** Me | **Date:** `[YYYY-MM-DD]` | **Severity:** `[Low / Medium / High]`  
 **Capture File:** `[filename.pcap]` | **Tools:** Wireshark, Kali Linux
 
 ---
@@ -13,38 +13,42 @@
 ---
 
 ### 2. Key Hosts & Infrastructure
-| Role | IP Address | Domain / Hostname | Port / Protocol | Notes |
-| :--- | :--- | :--- | :--- | :--- |
-| **Victim Host** | `[10.x.x.x]` | `[DESKTOP-XXXX]` | `[Ephemeral]` | Source of initial DNS/HTTP requests |
-| **Delivery / Staging** | `[x.x.x.x]` | `[malicious-domain.tld]` | `[TCP/80 or 443]` | Hosted stage-1 payload |
-| **Command & Control (C2)** | `[x.x.x.x]` | `[c2-domain.tld]` | `[TCP/443 or 8080]` | Outbound beacon / callback destination |
+NetSupport RAT on 93.152.209[.]36:443
+LAN segment range:  10.11.10[.]0/24   (10.11.10[.]0 through 10.11.10[.]255)
+Domain:  theluckyturkey[.]com
+AD environment name:  THELUCKYTURKEY
+Active Directory (AD) domain controller:  10.11.10[.]10 - LUCKYTURKEY-DC
+LAN segment gateway:  10.11.10[.]1
+LAN segment broadcast address:  10.11.10[.]255
 
----
+For this exercise, answer the following questions for your incident report:
 
-### 3. Attack Timeline (UTC)
-* **`[HH:MM:SS]` — Initial Lookup / Connection:** `[e.g., Victim host queried DNS for malicious-domain.tld (Packet #142).]`
-* **`[HH:MM:SS]` — Payload Delivery:** `[e.g., HTTP GET request to /path/file.ext returned 200 OK with executable/archive payload (Stream #4).]`
-* **`[HH:MM:SS]` — Command & Control (C2):** `[e.g., Periodic outbound TCP/HTTP connections observed to x.x.x.x:443.]`
-* **`[HH:MM:SS]` — Follow-On Activity:** `[e.g., Additional payload download, data exfiltration, or "None observed in capture."]`
+    What is the date and start time of the NetSupport RAT traffic?
+      - NetSupport RAT on 93.152.209[.]36:443
+      - Filtered using ip.addr == 93.152.209.36
+  I notice that the first packet that appears shows the src from the LAN segement range 10.11.10.147 sending a TCP SYN then ACK request to NetSupport RAT.
+  - Possible malware installed on the endpoint which imitated that request 
+  - Noticed that the source port is 51487 and destination port is 443 which is HTTPS.
+  - Noticed checksum was unverified. (I think this means the hash checksum, but not exactly sure)
+  Date: Nov 10, 2026 
+  Start Time: 13:22:07 EST
+  Correct Answer: 2026-11-10 at 18:22:07 UTC
+  
+    What is the IP address of the infected Windows client?
+      Infected IP: 10.11.10.147
+      
+    What is the MAC address of the infected Windows client?
+      Infected MAC Address: 00:12:f0:e5:17:43
+      
+    What is the host name of the infected Windows client?
+      NetSupport Gateway/1.92 (Windows NT)
+      Correct Answer: DESKTOP-50MVI3L
+      How? filter on browser.response_computer_name
+      
+    What is the user account name from the infected Windows client?
+      NetSupport Manager/1.3
+      Correct Answer: edward.winslow
+      How? filter kerberos.cname_string == 1 and ! (kerberos.CNameString contains "$")
 
----
 
-### 4. Investigative Pivots & Evidence
-*(Briefly describe the exact Wireshark filters and steps used to uncover the activity.)*
-* **Traffic Triage:** `[e.g., Reviewed Statistics > Conversations to identify top external talkers; filtered with dns and http.request.]`
-* **Stream & Payload Analysis:** `[e.g., Followed TCP/HTTP Stream #X to inspect request headers, User-Agent, and server response; exported object via File > Export Objects > HTTP and computed SHA256 hash.]`
-* **Key Findings:** `[e.g., Non-standard User-Agent string, suspicious URI path, or unencrypted C2 check-in parameters.]`
-
----
-
-### 5. Indicators of Compromise (IOCs) & MITRE ATT&CK
-* **Network IOCs:** `[Attacker IPs, Domains, Full URLs, User-Agent]`
-* **File / Artifact IOCs:** `[Exported filenames, SHA256 hashes]`
-* **MITRE ATT&CK Mapping:** `[e.g., T1071.001 (Web Protocols), T1105 (Ingress Tool Transfer)]`
-
----
-
-### 6. Recommended Containment & Remediation
-1. **Network Block:** Block `[Attacker IPs and Domains]` at the perimeter firewall, web proxy, and internal DNS sinkhole.
-2. **Host Containment:** Isolate `[Victim IP / Hostname]` from the network, inspect endpoint processes/persistence artifacts, and reset affected user credentials.
-3. **Detection Rule:** Alert on outbound HTTP/HTTPS requests matching `[suspicious URI pattern, User-Agent, or newly registered domains]`.
+      Note: Need to come back to this tomorrow to review and document lessons learned.
